@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-structured-pii-canary-probe"
+version = "0.1.0"
+description = "Generates synthetic canary PII payloads across JSON and markdown and scores redaction pipelines for leak rate and structure"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+llm-structured-pii-canary-probe = "llm_structured_pii_canary_probe.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["llm_structured_pii_canary_probe*"]
